@@ -29,6 +29,8 @@ body {
   font-family: var(--font-archivo), system-ui, sans-serif; -webkit-font-smoothing: antialiased;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
+.logo, a.btn-main, a.btn-soft { text-decoration: none; }
+a.btn-main, a.btn-soft { padding-inline: 26px; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
 
 /* ---------- frame ---------- */

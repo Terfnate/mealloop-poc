@@ -1,6 +1,8 @@
 # DESIGN.md: MealLoop prototype
 
 ## Direction
+Three pages share one look. **Landing (/)**: big expanded headline, scroll-driven before/after (boxes pile into a bin, then one box loops), the nine-stage ring lights up as you scroll, then a choice of two tours. **Full story (/stations)**: a sticky route on the left with the progress line, one station per screen, interactive "Try it" cards. **Quick tour (/quick)**: described below.
+
 A short picture story, not a dashboard. Nine slides: intro, seven steps (Pack, Deliver, Return, Inspect, Wash, Store, Passport), ending. English only. Each slide has one picture and one sentence. Judges should understand MealLoop in under a minute without reading anything twice.
 
 ## Signature detail
@@ -26,5 +28,6 @@ Archivo (width axis, headlines at 112%). Sentence case. No all-caps labels.
 One entrance per slide (card rises, picture animates once). Autoplay shows a thin progress bar. `prefers-reduced-motion` turns animation off.
 
 ## Notes
+Landing classes use the lp- prefix and full-story classes use st-.
 Avoid CSS names that Tailwind already uses (`.ring`, `.static`, `@keyframes spin`): they collide.
 Mobile overrides live in the last media block of globals.css so they win over the base rules.

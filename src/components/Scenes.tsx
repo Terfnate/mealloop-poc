@@ -18,7 +18,7 @@ export function Box({ className = '', qr = true }: { className?: string; qr?: bo
   );
 }
 
-function Check() {
+export function Check() {
   return (
     <svg className="ck" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="11" fill="currentColor" />
@@ -58,7 +58,7 @@ function Pack({ t }: { t: UIText }) {
   );
 }
 
-function Phone({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function Phone({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`phone ${className}`}><div className="phone-notch" />{children}</div>;
 }
 

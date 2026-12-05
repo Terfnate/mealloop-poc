@@ -4,14 +4,19 @@ A simple, clickable mockup of **MealLoop**, our NextGen Founders entry (QSTP, Tr
 
 **MealLoop: meal boxes that come back.** Meal companies send out new plastic boxes every day. MealLoop collects them, cleans them and sends them out again.
 
-**Live:** https://mealloop-poc.vercel.app (add `?demo=1` to play it on its own)
+**Live:** https://mealloop-poc.vercel.app
+
+## Pages
+- **/** Landing page: the problem, the nine-stage loop, the four parts, the safety rules. It ends with a choice of two tours.
+- **/quick** Quick tour: seven pictures, about one minute. Press Play, or open `/quick?demo=1` to start it automatically.
+- **/stations** Full story: follow box ML-000482 through nine stations (Register, Pack, Deliver, Return, Inspect, Wash, Release, Store, Reissue). Five stations have a "Try it" control. Ends with the roadmap.
 
 ## Try it in 30 seconds
-1. Open https://mealloop-poc.vercel.app
-2. Click **See how it works** and press **Next**, or click **Play** to watch (about one minute).
-3. Seven steps, one picture each. Works on a laptop or a phone.
+1. Open https://mealloop-poc.vercel.app and scroll.
+2. At the end, pick **Quick tour** or **Full story**.
+3. Works on a laptop or a phone.
 
-## The seven steps
+## Quick tour: the seven steps
 1. **Pack:** every box gets a QR code and is linked to an order when the meal is packed.
 2. **Deliver:** the meal arrives in a reusable box; the customer keeps the empty.
 3. **Return:** the driver collects the empties; the customer earns points.
@@ -29,12 +34,14 @@ It ends with the box going out again: 47 meals carried, 47 single-use boxes neve
 - Built with the help of AI tools (Claude, by Anthropic).
 
 ## Stack
-Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript. No backend, no login.
+Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, Motion (scroll animations), Lenis (smooth scrolling). No backend, no login.
 
 ```
-src/lib/story.ts          all slide text and labels
-src/components/Story.tsx  the slide player: progress, buttons, autoplay, About
-src/components/Scenes.tsx one illustration per slide
+src/components/Landing.tsx   landing page (styles in src/app/landing.css)
+src/components/Stations.tsx  full story, nine stations (styles in src/app/stations/stations.css)
+src/components/Story.tsx     quick tour slide player; text in src/lib/story.ts
+src/components/Scenes.tsx    shared drawings (the box, phones, laptop)
+src/components/Chrome.tsx    logo and the About panel
 ```
 
 ## Run locally
