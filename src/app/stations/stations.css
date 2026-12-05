@@ -10,7 +10,7 @@
 }
 .st-now { font-weight: 700; color: var(--green); font-size: 16px; white-space: nowrap; }
 .st-now-n { color: var(--signal); font-variant-numeric: tabular-nums; margin-inline-end: 4px; }
-.st-topbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--signal); transform-origin: left; }
+.st-topbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--signal); transform-origin: left; transform: scaleX(var(--sp, 0)); transition: transform .2s linear; }
 .st-quick { text-decoration: none; color: var(--ink); }
 
 /* layout */
@@ -19,7 +19,7 @@
 .st-rail-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .st-route { position: relative; max-height: 600px; }
 .st-track { position: absolute; left: 15px; top: 16px; bottom: 16px; width: 3px; border-radius: 2px; background: var(--line); }
-.st-fill { position: absolute; inset: 0; background: var(--signal); transform-origin: top; border-radius: 2px; }
+.st-fill { position: absolute; inset: 0; background: var(--signal); transform-origin: top; border-radius: 2px; transform: scaleY(var(--sp, 0)); transition: transform .2s linear; }
 .st-route ol { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
 .st-route button { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 4px 8px 4px 0; font-size: 15px; font-weight: 650; color: var(--ink-2); border-radius: 999px; }
 .st-route button:hover { color: var(--green); }
@@ -46,6 +46,15 @@
   gap: clamp(24px, 4vw, 56px); padding: 10vh 0; border-top: 1px solid var(--line); box-sizing: border-box; scroll-margin-top: 70px;
 }
 .st-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-weight: 700; color: var(--signal); font-size: 16px; }
+.st-num.co { background: var(--sand); color: #5C4212; border: 2px solid #C9A46A; box-sizing: border-box; }
+.st-side { margin-inline-start: 2px; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.st-side.us { background: var(--mint-soft); color: var(--green); }
+.st-side.co { background: var(--sand); color: #5C4212; }
+.st-legend { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.st-legend li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.st-legend span { width: 18px; height: 18px; border-radius: 50%; flex: none; box-sizing: border-box; }
+.st-legend .us span { background: var(--green); }
+.st-legend .co span { background: var(--sand); border: 2px solid #C9A46A; }
 .st-num { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 18px; font-weight: 800; flex: none; }
 .st-line { margin: 18px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
 .st-recorded { margin-top: 28px; display: flex; gap: 12px; align-items: flex-start; }
@@ -109,6 +118,11 @@
 .st-comp .box { width: 72%; }
 .st-bag { display: block; width: 78px; }
 .st-bag svg { display: block; width: 100%; }
+.st-bag { animation: fade .35s both; }
+.st-bag.moved { animation: st-bag-in .7s cubic-bezier(.3, 1.1, .4, 1) both; }
+@keyframes st-bag-in { from { transform: translateX(-260%) translateY(-20px) rotate(-8deg); opacity: .2; } to { transform: none; opacity: 1; } }
+.st-pop { animation: pop .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+.st-fade { animation: fade .35s both; }
 .st-status-row { min-height: 40px; display: flex; align-items: center; }
 .st-points { margin: 0; font-size: 16px; font-weight: 600; color: var(--green); }
 .st-points b { font-size: 28px; font-weight: 820; font-stretch: 115%; color: var(--signal); margin-inline-end: 6px; }
@@ -220,5 +234,6 @@
   .st-road li, .st-road li + li { padding: 18px 0; border-inline-start: 0; border-bottom: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .st-intro-box, .st-traveller { animation: none; }
+  .st-intro-box, .st-traveller, .st-bag, .st-bag.moved, .st-pop, .st-fade { animation: none; }
+  .st-fill, .st-topbar { transition: none; }
 }

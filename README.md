@@ -7,7 +7,7 @@ A simple, clickable mockup of **MealLoop**, our NextGen Founders entry (QSTP, Tr
 **Live:** https://mealloop-poc.vercel.app
 
 ## Pages
-- **/** Landing page: the problem, the nine-stage loop, the four parts, the safety rules. It ends with a choice of two tours.
+- **/** Landing page: the problem, the nine checkpoints (coloured by who does each one: MealLoop or the meal company), the four parts (ID and Stamper, Scanner, Dock, Wash then ship or recycle), the safety rules. It ends with a choice of two tours.
 - **/quick** Quick tour: seven pictures, about one minute. Press Play, or open `/quick?demo=1` to start it automatically.
 - **/stations** Full story: follow box ML-000482 through nine stations (Register, Pack, Deliver, Return, Inspect, Wash, Release, Store, Reissue). Five stations have a "Try it" control. Ends with the roadmap.
 
@@ -34,7 +34,7 @@ It ends with the box going out again: 47 meals carried, 47 single-use boxes neve
 - Built with the help of AI tools (Claude, by Anthropic).
 
 ## Stack
-Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, Motion (scroll animations), Lenis (smooth scrolling). No backend, no login.
+Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, Lenis (smooth scrolling). Animations are plain CSS, started when a section scrolls into view (src/lib/motion.ts). No backend, no login.
 
 ```
 src/components/Landing.tsx   landing page (styles in src/app/landing.css)

@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { AboutDialog, HomeLogo } from './Chrome';
 import { Box, Check, Scene } from './Scenes';
 import { UI } from '@/lib/story';
+import { useInView, useReducedMotion, useScrollProgress } from '@/lib/motion';
 
 /* ---------- shared bits ---------- */
 
@@ -21,8 +21,7 @@ function Cross() {
 
 /** Mounts its children the first time it scrolls into view, so their entrance animations play then. */
 function WhenSeen({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.3 });
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   return <div ref={ref} className="st-visual">{seen ? children : null}</div>;
 }
 
@@ -81,9 +80,9 @@ function DeliverV() {
 function ReturnV() {
   const [handed, setHanded] = useState(false);
   const bag = (
-    <motion.span layoutId="return-bag" className="st-bag" transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+    <span key={handed ? 'in' : 'out'} className={`st-bag ${handed ? 'moved' : ''}`}>
       <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 30h80l-8 54H28z" fill="#F2E3C9" stroke="#0F3D32" strokeWidth="3" strokeLinejoin="round" /><path d="M42 30c0-14 36-14 36 0" fill="none" stroke="#0F3D32" strokeWidth="3" /></svg>
-    </motion.span>
+    </span>
   );
   return (
     <div className="st-card st-return">
@@ -93,15 +92,9 @@ function ReturnV() {
         <div className="st-comp back"><span className="st-zone-label">Closed returns</span>{handed && bag}</div>
       </div>
       <div className="st-status-row" aria-live="polite">
-        <AnimatePresence mode="wait">
-          {handed ? (
-            <motion.p key="y" className="st-points" initial={{ opacity: 0, scale: .8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
-              <b>+30</b> points, once the return is checked at intake
-            </motion.p>
-          ) : (
-            <motion.p key="n" className="st-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>Fresh meals and returns never touch.</motion.p>
-          )}
-        </AnimatePresence>
+        {handed
+          ? <p key="y" className="st-points st-pop"><b>+30</b> points, once the return is checked at intake</p>
+          : <p key="n" className="st-muted st-fade">Fresh meals and returns never touch.</p>}
       </div>
       <TryLabel />
       <div className="st-btns">
@@ -238,15 +231,15 @@ function ReissueV() {
 /* ---------- the nine stations (from the technical description) ---------- */
 
 const STATIONS = [
-  { id: 'register', name: 'Register', who: 'MealLoop ID', title: 'A new box gets its ID.', line: 'A wash-proof QR code goes on the outside. It points to a record, never to a customer.', rec: ['ID ML-000482', 'Model and material', 'Date registered'], V: RegisterV },
-  { id: 'pack', name: 'Pack', who: 'Stamper, at the meal company', title: 'Scanned when the meal is packed.', line: 'Only clean, approved boxes pass. Each one is linked to its order.', rec: ['Order D-10391', 'Time issued'], V: PackV },
-  { id: 'deliver', name: 'Deliver', who: 'The usual delivery route', title: 'The meal arrives as usual.', line: 'Same kitchen, same driver. The customer keeps the empty box.', rec: ['Delivered'], V: DeliverV },
-  { id: 'return', name: 'Return', who: 'Customer and driver', title: 'Empties go back at the next delivery.', line: 'In a closed bag, kept apart from fresh meals. No new delivery network needed.', rec: ['Driver handover', 'Points after intake'], V: ReturnV },
-  { id: 'inspect', name: 'Inspect', who: 'MealLoop Dock', title: 'Every return is inspected.', line: 'A camera and lights flag damage. When unsure, a person decides.', rec: ['ID and cycle count', 'Decision and reason'], V: InspectV },
-  { id: 'wash', name: 'Wash', who: 'Approved wash partner', title: 'Washed, sanitized and dried.', line: 'One-way flow: dirty in, clean out. Every box joins a recorded wash batch.', rec: ['Batch WB-0318', 'Equipment and operator', 'Time and settings'], V: WashV },
-  { id: 'release', name: 'Release', who: 'Quality check', title: 'Nothing goes out without passing the gate.', line: 'Clean, dry, undamaged and fully recorded. Otherwise it stays.', rec: ['Approved by quality staff'], V: ReleaseV },
-  { id: 'store', name: 'Store', who: 'MealLoop Connect', title: 'Enough clean boxes for tomorrow.', line: 'Connect counts boxes that are actually clean, and covers gaps from a reserve.', rec: ['Stock by status', 'Next-day forecast'], V: StoreV },
-  { id: 'reissue', name: 'Reissue', who: 'Hygiene Passport', title: 'Back on the line. Anyone can check it.', line: 'Scan the QR code to see the latest wash, condition and uses. No customer data.', rec: ['Passport updated', 'Use 48 begins'], V: ReissueV },
+  { id: 'register', side: 'us', name: 'Register', who: 'ID and Stamper', title: 'A new box gets its ID.', line: 'A wash-proof QR code goes on the outside. It points to a record, never to a customer.', rec: ['ID ML-000482', 'Model and material', 'Date registered'], V: RegisterV },
+  { id: 'pack', side: 'co', name: 'Pack', who: 'Scanner, at the meal company', title: 'Scanned when the meal is packed.', line: 'Only clean, approved boxes pass. Each one is linked to its order.', rec: ['Order D-10391', 'Time issued'], V: PackV },
+  { id: 'deliver', side: 'co', name: 'Deliver', who: 'The usual delivery route', title: 'The meal arrives as usual.', line: 'Same kitchen, same driver. The customer keeps the empty box.', rec: ['Delivered'], V: DeliverV },
+  { id: 'return', side: 'co', name: 'Return', who: 'Customer and driver', title: 'Empties go back at the next delivery.', line: 'In a closed bag, kept apart from fresh meals. No new delivery network needed.', rec: ['Driver handover', 'Points after intake'], V: ReturnV },
+  { id: 'inspect', side: 'us', name: 'Inspect', who: 'Dock: inspect and update', title: 'Every return is inspected.', line: 'A camera and lights flag damage. When unsure, a person decides.', rec: ['ID and cycle count', 'Decision and reason'], V: InspectV },
+  { id: 'wash', side: 'us', name: 'Wash', who: 'Approved wash partner', title: 'Washed, sanitized and dried.', line: 'One-way flow: dirty in, clean out. Every box joins a recorded wash batch.', rec: ['Batch WB-0318', 'Equipment and operator', 'Time and settings'], V: WashV },
+  { id: 'release', side: 'us', name: 'Release', who: 'Quality check', title: 'Nothing goes out without passing the gate.', line: 'Clean, dry, undamaged and fully recorded. Otherwise it stays.', rec: ['Approved by quality staff'], V: ReleaseV },
+  { id: 'store', side: 'us', name: 'Store', who: 'MealLoop Connect', title: 'Enough clean boxes for tomorrow.', line: 'Connect counts boxes that are actually clean, and covers gaps from a reserve.', rec: ['Stock by status', 'Next-day forecast'], V: StoreV },
+  { id: 'reissue', side: 'us', name: 'Reissue', who: 'Ship, or retire for recycling', title: 'Back on the line. Anyone can check it.', line: 'Clean boxes ship back to the kitchen. Worn-out ones are retired for recycling. Scan any QR code to see its latest wash.', rec: ['Passport updated', 'Use 48 begins'], V: ReissueV },
 ];
 
 const ROADMAP = [
@@ -258,13 +251,11 @@ const ROADMAP = [
 /* ---------- page ---------- */
 
 function Rail({ active, onGo }: { active: number; onGo: (i: number) => void }) {
-  const { scrollYProgress } = useScroll();
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: .3 });
   return (
     <aside className="st-rail" aria-label="Stations">
       <p className="st-rail-title">Box ML-000482</p>
       <div className="st-route">
-        <div className="st-track"><motion.div className="st-fill" style={{ scaleY: fill }} /></div>
+        <div className="st-track"><div className="st-fill" /></div>
         <ol>
           {STATIONS.map((s, i) => (
             <li key={s.id}>
@@ -290,8 +281,8 @@ export function Stations() {
     if (lenis) lenis.scrollTo(el, { offset: -20 });
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
-  const { scrollYProgress } = useScroll();
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: .3 });
+  const root = useRef<HTMLDivElement>(null);
+  useScrollProgress((p) => root.current?.style.setProperty('--sp', p.toFixed(4)));
 
   useEffect(() => {
     const els = [...STATIONS.map((s) => `st-${s.id}`), 'st-end'].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -308,7 +299,7 @@ export function Stations() {
   const finished = active >= STATIONS.length;
 
   return (
-    <div className="st">
+    <div className="st" ref={root}>
       {!reduce && <ReactLenis root options={{ lerp: 0.11 }} />}
 
       <header className="st-bar">
@@ -321,7 +312,7 @@ export function Stations() {
           <button className="chip-btn ghost" type="button" onClick={() => about.current?.showModal()}>About</button>
           <span className="demo-tag">Demo data</span>
         </div>
-        <motion.div className="st-topbar" style={{ scaleX: bar }} />
+        <div className="st-topbar" />
       </header>
 
       <div className="st-layout">
@@ -331,6 +322,10 @@ export function Stations() {
           <section className="st-intro">
             <h1>Follow one box through the loop.</h1>
             <p>Nine stations, from a new box to its 48th meal. Scroll down, and try the controls as you go.</p>
+            <ul className="st-legend">
+              <li className="us"><span />MealLoop does it</li>
+              <li className="co"><span />The meal company does it, as it does today</li>
+            </ul>
             <button type="button" className="btn-main" onClick={() => goTo(0)}>Start at station 1</button>
             <div className="st-intro-box" aria-hidden="true"><Box /></div>
           </section>
@@ -338,7 +333,7 @@ export function Stations() {
           {STATIONS.map((s, i) => (
             <section key={s.id} id={`st-${s.id}`} className="st-station">
               <div className="st-copy">
-                <p className="st-kicker"><span className="st-num">{i + 1}</span>{s.who}</p>
+                <p className="st-kicker"><span className={`st-num ${s.side}`}>{i + 1}</span>{s.who}<span className={`st-side ${s.side}`}>{s.side === 'us' ? 'MealLoop' : 'Meal company'}</span></p>
                 <h2>{s.title}</h2>
                 <p className="st-line">{s.line}</p>
                 <div className="st-recorded">
