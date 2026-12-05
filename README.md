@@ -1,49 +1,44 @@
 # MealLoop: Round 1 proof of concept
 
-Clickable prototype for **MealLoop**, our NextGen Founders entry (QSTP, Track 02: Circular Materials).
+A simple, clickable mockup of **MealLoop**, our NextGen Founders entry (QSTP, Track 02: Circular Materials).
 
-MealLoop is a managed service that lets meal-subscription companies in Qatar reuse food containers instead of single-use packaging. Every container has a permanent QR ID and moves through one tracked loop:
+**MealLoop: meal boxes that come back.** Meal companies send out new plastic boxes every day. MealLoop collects them, cleans them and sends them out again.
 
-register → issue → deliver → return → inspect → wash → release → store → reissue
-
-The demo follows one container, **ML-000482**, through that loop. Its passport timeline grows as you click through, and the loop ring in the left rail shows where it is.
-
-**Live:** https://mealloop-poc.vercel.app (add `?demo=1` to start the 90-second demo on load)
+**Live:** https://mealloop-poc.vercel.app (add `?demo=1` to play it on its own)
 
 ## Try it in 30 seconds
 1. Open https://mealloop-poc.vercel.app
-2. Click **Watch the 90-second demo**, or **Explore it myself** and click the steps in order.
-3. Watch ML-000482 move around the loop on the left and its history grow on the right.
+2. Click **See how it works** and press **Next**, or click **Play** to watch (about one minute).
+3. Seven steps, one picture each. Works on a laptop or a phone.
 
-## Screens
-- **Intro:** what MealLoop is in one line, with two ways in: watch the demo or explore.
-- **Stamper (packing line):** register new stock; scan, verify and issue to an order. Unknown or duplicate IDs stop and divert.
-- **Customer view:** meal arrives, return reminder, +30 points after a verified return, QR to the passport. English and Arabic.
-- **Dock (inspection):** camera flag on the rim, operator checklist, Accept / Quarantine / Retire. Uncertain results go to a person.
-- **Wash batch + release gate:** batch WB-0318 parameters; any failed check holds the batch and nothing is released.
-- **Connect dashboard:** stock by status, weekly circulation, next-day shortfall and reserve deployment, exceptions, an estimated impact counter.
-- **Hygiene Passport:** public page with the latest verified wash, condition and use count. No customer data.
-- **Demo mode:** plays the full loop in about 90 seconds with captions; Pause, Exit, and back/next controls.
+## The seven steps
+1. **Pack:** every box gets a QR code and is linked to an order when the meal is packed.
+2. **Deliver:** the meal arrives in a reusable box; the customer keeps the empty.
+3. **Return:** the driver collects the empties; the customer earns points.
+4. **Inspect:** a camera flags damage; a person decides to accept, quarantine or retire the box.
+5. **Wash:** boxes are washed and released in batches; if any check fails, the whole batch is held.
+6. **Store:** clean boxes wait on the shelf and MealLoop plans tomorrow's stock.
+7. **Passport:** scan any box to see its latest wash, condition and uses. No personal data.
+
+It ends with the box going out again: 47 meals carried, 47 single-use boxes never needed.
 
 ## Important
-- **Demo data only.** All IDs, orders, counts and wash parameters are simulated.
-- Dieture is an example company; no partnership is implied.
-- Not a food-safety certification or a validated sanitation process.
+- **Demo data only.** All IDs, counts and numbers are simulated.
+- Dieture is an example company. No partnership is implied.
+- Not a food-safety certification.
 - Built with the help of AI tools (Claude, by Anthropic).
 
-## Stack and structure
-Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript. No backend: all state is in memory in the browser.
+## Stack
+Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript. No backend, no login.
 
 ```
-src/lib/data.ts        demo data, copy (EN/AR), lifecycle constants
-src/lib/store.ts       reducer: every state transition in the loop
-src/components/        shell, loop ring, timeline, one file per screen
-PRODUCT.md, DESIGN.md  product and design contract
+src/lib/story.ts          all slide text and labels
+src/components/Story.tsx  the slide player: progress, buttons, autoplay, About
+src/components/Scenes.tsx one illustration per slide
 ```
 
 ## Run locally
 ```bash
 npm install
 npm run dev            # http://localhost:3000
-npm run build && npx next start -p 3100
 ```

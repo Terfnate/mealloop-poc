@@ -1,5 +1,5 @@
-import { MealLoopApp } from '@/components/MealLoopApp';
+import { Story } from '@/components/Story';
 
 export default function Page() {
-  return <MealLoopApp />;
+  return <Story />;
 }
