@@ -6,22 +6,39 @@ MealLoop is a managed service that lets meal-subscription companies in Qatar reu
 
 register → issue → deliver → return → inspect → wash → release → store → reissue
 
-The demo follows one container, **ML-000482**, through that whole loop. Its passport timeline grows as you click through.
+The demo follows one container, **ML-000482**, through that loop. Its passport timeline grows as you click through, and the loop ring in the left rail shows where it is.
 
-## What's in it
-- **Stamper (packing line):** scan, verify and issue to an order. Unknown or duplicate IDs stop and divert.
-- **Customer view:** meal arrives, return reminder, +30 points after a verified return, QR to the passport (English/Arabic).
+**Live:** https://mealloop-poc.vercel.app (add `?demo=1` to start the 90-second demo on load)
+
+## Screens
+- **Intro:** what MealLoop is in one line, with two ways in: watch the demo or explore.
+- **Stamper (packing line):** register new stock; scan, verify and issue to an order. Unknown or duplicate IDs stop and divert.
+- **Customer view:** meal arrives, return reminder, +30 points after a verified return, QR to the passport. English and Arabic.
 - **Dock (inspection):** camera flag on the rim, operator checklist, Accept / Quarantine / Retire. Uncertain results go to a person.
-- **Wash batch + release gate:** batch WB-0318 parameters, a gate where any failed check holds the batch.
+- **Wash batch + release gate:** batch WB-0318 parameters; any failed check holds the batch and nothing is released.
 - **Connect dashboard:** stock by status, weekly circulation, next-day shortfall and reserve deployment, exceptions, an estimated impact counter.
 - **Hygiene Passport:** public page with the latest verified wash, condition and use count. No customer data.
-- **Demo mode:** plays the full loop in about 90 seconds with captions (`?demo=1` starts it on load).
+- **Demo mode:** plays the full loop in about 90 seconds with captions; Pause, Exit, and back/next controls.
 
 ## Important
 - **Demo data only.** All IDs, orders, counts and wash parameters are simulated.
 - Dieture is an example company; no partnership is implied.
-- This is not a food-safety certification or a validated sanitation process.
+- Not a food-safety certification or a validated sanitation process.
 - Built with the help of AI tools (Claude, by Anthropic).
 
+## Stack and structure
+Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript. No backend: all state is in memory in the browser.
+
+```
+src/lib/data.ts        demo data, copy (EN/AR), lifecycle constants
+src/lib/store.ts       reducer: every state transition in the loop
+src/components/        shell, loop ring, timeline, one file per screen
+PRODUCT.md, DESIGN.md  product and design contract
+```
+
 ## Run locally
-Static files, no build step: `npx http-server -p 3100 .` then open http://localhost:3100.
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run build && npx next start -p 3100
+```

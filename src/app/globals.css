@@ -1,3 +1,16 @@
+@import "tailwindcss";
+
+/* Design tokens (see DESIGN.md). Exposed to Tailwind utilities via @theme. */
+@theme {
+  --color-green: #123A31;
+  --color-paper: #F2F5F1;
+  --color-ink: #15241F;
+  --color-mint: #A9D6C3;
+  --color-signal: #1F8A5F;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-archivo), system-ui, sans-serif;
+}
+
 :root {
   --green: #123A31;
   --green-2: #1B4A3F;
@@ -17,8 +30,8 @@
   --c-emer: #176B68;      --c-emer-bg: #D8EEEC;
   --c-ret: #5A6560;       --c-ret-bg: #E6EAE8;
   --r-s: 6px; --r-m: 10px; --r-l: 18px;
-  --font: "Archivo", system-ui, sans-serif;
-  --font-ar: "IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif;
+  --font: var(--font-archivo), system-ui, sans-serif;
+  --font-ar: var(--font-plex-arabic), var(--font-archivo), system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -93,7 +106,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- ring ---------- */
 .ring-wrap { width: 230px; margin: 0 auto 10px; position: relative; }
-.ring { width: 100%; height: auto; display: block; overflow: visible; }
+.loop-ring { width: 100%; height: auto; display: block; overflow: visible; }
 .ring-track { fill: none; stroke: #2E6356; stroke-width: 10; }
 .ring-done { fill: none; stroke: var(--mint); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.4,.1,.2,1); }
 .ring-node { cursor: pointer; }
@@ -256,7 +269,7 @@ button { font: inherit; color: inherit; }
 .stamp {
   position: absolute; inset-inline-end: 16px; top: -8px; border: 3px solid var(--c-clean); color: var(--c-clean);
   font-weight: 800; font-stretch: 120%; font-size: 22px; padding: 4px 14px; border-radius: 8px; transform: rotate(-8deg);
-  background: rgba(255,255,255,.85); animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; pointer-events: none;
+  background: rgba(255,255,255,.85); animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; pointer-events: none; /* avoid-ai-design-ignore: M4. The brief asks for a satisfying "released" moment. */
 }
 .stamp.held { border-color: var(--c-quar); color: var(--c-quar); }
 @keyframes stamp { from { transform: rotate(-8deg) scale(2.2); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
@@ -396,4 +409,73 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- additions for the React build ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tick, .qr-ico { display: inline-block; vertical-align: middle; }
+.stack { display: grid; gap: 16px; }
+.stack > .panel + .panel { margin-top: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.panel-head h3 { margin: 0; }
+.dock-id { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dock-id h3 { margin: 0; font-size: 22px; font-stretch: 112%; }
+.inline-tick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.held-msg { color: var(--c-quar); font-weight: 650; margin-top: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.dot-clean { background: var(--c-clean); } .dot-cust { background: var(--c-cust); } .dot-proc { background: var(--c-proc); }
+.dot-quar { background: var(--c-quar); border-radius: 2px; } .dot-emer { background: var(--c-emer); } .dot-ret { background: var(--c-ret); }
+.shown { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px; }
+.shown h4 { margin: 0 0 6px; font-size: 14px; }
+.shown ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.table-wrap { overflow-x: auto; }
+.box-row.is-static { cursor: default; }
+.box-row.is-static:hover { background: #F4F7F4; }
+.box-row.is-static b { flex: 1; }
+.cust-explain ol { list-style: decimal; }
+.about ul { list-style: disc; }
+.about p { margin-bottom: 4px; }
+.points-n { animation: pop .5s ease; }
+.screen h1 { margin: 0; }
+.stack { align-content: start; }
+.inline-tick { flex-wrap: nowrap; align-items: flex-start; }
+.inline-tick .tick { margin-top: 2px; flex: none; }
+.fc-nums { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.fc-nums .k { white-space: nowrap; }
+.chart text { font-family: var(--font-archivo), system-ui, sans-serif; }
+
+.decision { grid-template-columns: 1fr; }
+.decision .btn { flex-direction: row; justify-content: space-between; min-height: 48px; padding: 0 16px; }
+.decision .btn small { font-size: 13px; }
+@media (max-width: 760px) {
+  .top { position: static; }
+  .rail { top: 0; }
+  .toast { top: 12px; }
+}
+.btn[aria-disabled="true"] { opacity: .5; }
+
+/* ---------- intro ---------- */
+button.brand { background: transparent; border: 0; color: inherit; cursor: pointer; padding: 0; text-align: start; }
+.intro {
+  position: fixed; inset: 0; z-index: 60; background: var(--green); color: #fff;
+  display: grid; place-items: center; padding: 24px; overflow-y: auto; animation: enter .4s ease both;
+}
+.intro-card { display: grid; grid-template-columns: 300px minmax(0, 460px); gap: 48px; align-items: center; max-width: 860px; }
+.intro-loop { width: 100%; height: auto; overflow: visible; }
+.intro-arc { stroke-dasharray: 578; stroke-dashoffset: 578; transform: rotate(-90deg); transform-origin: 120px 124px; animation: arc 2.4s cubic-bezier(.5,.1,.3,1) .2s forwards; }
+@keyframes arc { to { stroke-dashoffset: 0; } }
+.intro-box { transform-origin: 120px 124px; animation: orbit 2.4s cubic-bezier(.5,.1,.3,1) .2s both; }
+@keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.intro-text h1 { font-size: clamp(44px, 7vw, 72px); font-weight: 780; font-stretch: 118%; letter-spacing: -.02em; line-height: 1; margin: 0 0 18px; }
+.intro-line { font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; margin-bottom: 10px; }
+.intro-sub { font-size: 17px; color: #BFD6CB; margin-bottom: 28px; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.intro-btn { min-height: 50px; padding: 0 22px; font-size: 16px; }
+.intro-foot { margin-top: 22px; font-size: 13px; color: #8FB1A3; }
+@media (max-width: 760px) {
+  .intro { place-items: start center; }
+  .intro-card { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+  .intro-loop { max-width: 210px; margin: 8px auto 0; }
+  .intro-actions { justify-content: center; }
+  .intro-btn { width: 100%; }
 }
