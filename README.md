@@ -10,6 +10,11 @@ The demo follows one container, **ML-000482**, through that loop. Its passport t
 
 **Live:** https://mealloop-poc.vercel.app (add `?demo=1` to start the 90-second demo on load)
 
+## Try it in 30 seconds
+1. Open https://mealloop-poc.vercel.app
+2. Click **Watch the 90-second demo**, or **Explore it myself** and click the steps in order.
+3. Watch ML-000482 move around the loop on the left and its history grow on the right.
+
 ## Screens
 - **Intro:** what MealLoop is in one line, with two ways in: watch the demo or explore.
 - **Stamper (packing line):** register new stock; scan, verify and issue to an order. Unknown or duplicate IDs stop and divert.
