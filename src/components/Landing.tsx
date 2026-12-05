@@ -247,6 +247,7 @@ export function Landing() {
           </Reveal>
           <Reveal i={1}>
             <Link className="lp-choice dark" href="/stations">
+              <span className="lp-badge">Recommended</span>
               <span className="lp-choice-art full" aria-hidden="true">
                 <svg viewBox="0 0 300 60"><path d="M10 30h280" stroke="#9FD4BE" strokeWidth="4" strokeDasharray="2 10" strokeLinecap="round" />{STAGES.map((s, n) => <circle key={s} cx={10 + n * 35} cy="30" r="8" fill={n === 4 ? '#9FD4BE' : '#0F3D32'} stroke="#9FD4BE" strokeWidth="3" />)}</svg>
               </span>

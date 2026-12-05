@@ -110,6 +110,9 @@
 }
 .lp-choice:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -36px rgba(15, 61, 50, .55); }
 .lp-choice.dark { background: var(--green); border-color: var(--green); color: #fff; }
+.lp-choice { position: relative; }
+.lp-badge { position: absolute; top: -14px; right: 24px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; background: var(--sand); color: var(--green); border: 2px solid var(--green); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 750; box-shadow: 0 8px 18px -10px rgba(15, 61, 50, .6); }
+.lp-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
 .lp-choice-art { height: 128px; border-radius: 20px; background: var(--mint-soft); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
 .lp-choice-art.quick i { width: 30px; height: 30px; border-radius: 8px; background: #fff; border: 2px solid var(--mint); }
 .lp-choice-art.quick i:nth-child(3) { background: var(--green); border-color: var(--green); }
