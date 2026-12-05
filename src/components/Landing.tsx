@@ -83,8 +83,8 @@ function Reveal({ children, i = 0, className = '' }: { children: React.ReactNode
   );
 }
 
-function Problem() {
-  // Plays on its own once the section is reached; the page keeps scrolling normally.
+/** Runs 0 → 1 over `ms` once the section is reached. The page keeps scrolling normally. */
+function usePlay(ms: number) {
   const [ref, seen] = useInView<HTMLElement>(0.4);
   const reduce = useReducedMotion();
   const [v, setV] = useState(0);
@@ -94,42 +94,42 @@ function Problem() {
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
-      const p = reduce ? 1 : Math.min(1, (t - t0) / 7000);
+      const p = reduce ? 1 : Math.min(1, (t - t0) / ms);
       setV(p);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [seen, reduce, run]);
+  }, [seen, reduce, run, ms]);
+  const replay = () => { setV(0); setRun((n) => n + 1); };
+  return { ref, v, replay };
+}
 
-  const after = v > 0.52;
-  const thrown = Math.min(12, Math.floor((v / 0.45) * 12));
-  const meals = after ? Math.min(47, 12 + Math.floor(((v - 0.55) / 0.4) * 35)) : thrown;
+function Replay({ v, onClick }: { v: number; onClick: () => void }) {
+  return <button type="button" className="lp-replay" onClick={onClick} disabled={v < 1}>Play again</button>;
+}
 
+/** Today: every meal adds one more single-use box to the bin. */
+function Today() {
+  const { ref, v, replay } = usePlay(1800);
+  const thrown = Math.min(12, Math.ceil(v * 12));
   return (
     <section className="lp-problem" ref={ref} id="problem">
       <div className="lp-sticky">
         <div className="lp-prob-copy">
-          <div className="lp-swap">
-            <div className={after ? 'lp-out' : 'lp-in'}>
-              <p className="lp-tag sand">Today</p>
-              <h2>Every meal ships in a new box.</h2>
-              <p>Then it goes in the bin. Reuse is hard to run alone: boxes get lost, hygiene is a risk and the work piles up.</p>
-            </div>
-            <div className={after ? 'lp-in' : 'lp-out'}>
-              <p className="lp-tag">With MealLoop</p>
-              <h2>One box carries meal after meal.</h2>
-              <p>MealLoop runs the whole loop. The meal company keeps cooking and delivering.</p>
-            </div>
+          <div>
+            <p className="lp-tag sand">Today</p>
+            <h2>Every meal ships in a new box.</h2>
+            <p>Then it goes in the bin. Reuse is hard to run alone: boxes get lost, hygiene is a risk and the work piles up.</p>
           </div>
           <dl className="lp-count">
-            <div><dt>Meals delivered</dt><dd>{Math.max(meals, 0)}</dd></div>
-            <div><dt>Boxes used</dt><dd className={after ? 'good' : ''}>{after ? 1 : Math.max(thrown, 0)}</dd></div>
+            <div><dt>Meals delivered</dt><dd>{thrown}</dd></div>
+            <div><dt>Boxes used</dt><dd className="bad">{thrown}</dd></div>
           </dl>
-          <button type="button" className="lp-replay" onClick={() => { setV(0); setRun((n) => n + 1); }} disabled={v < 1}>Play again</button>
+          <Replay v={v} onClick={replay} />
         </div>
         <div className="lp-prob-art" aria-hidden="true">
-          <div className={`lp-bin ${after ? 'lp-gone' : ''}`}>
+          <div className="lp-bin">
             <div className="lp-pile">
               {Array.from({ length: 12 }, (_, i) => (
                 <span key={i} className={i < thrown ? 'on' : ''} style={{ ['--r' as string]: `${((i * 37) % 17) - 8}deg` }}><SingleUse /></span>
@@ -137,8 +137,34 @@ function Problem() {
             </div>
             <svg className="lp-bin-svg" viewBox="0 0 200 150"><path d="M20 20h160l-14 124H34z" fill="none" stroke="#8B8478" strokeWidth="5" strokeLinejoin="round" /><path d="M8 20h184" stroke="#8B8478" strokeWidth="6" strokeLinecap="round" /></svg>
           </div>
-          <div className={`lp-one ${after ? 'lp-shown' : ''}`}>
-            <svg className="lp-one-ring" viewBox="0 0 200 200" style={{ transform: `rotate(${Math.max(0, v - 0.55) * 900}deg)` }}>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** With MealLoop: one box goes round and round while the meals add up. */
+function WithMealLoop() {
+  const { ref, v, replay } = usePlay(2200);
+  const meals = Math.max(1, Math.round(v * 47));
+  return (
+    <section className="lp-problem lp-after" ref={ref}>
+      <div className="lp-sticky">
+        <div className="lp-prob-copy">
+          <div>
+            <p className="lp-tag">With MealLoop</p>
+            <h2>One box carries meal after meal.</h2>
+            <p>MealLoop runs the whole loop. The meal company keeps cooking and delivering.</p>
+          </div>
+          <dl className="lp-count">
+            <div><dt>Meals delivered</dt><dd>{meals}</dd></div>
+            <div><dt>Boxes used</dt><dd className="good">1</dd></div>
+          </dl>
+          <Replay v={v} onClick={replay} />
+        </div>
+        <div className="lp-prob-art" aria-hidden="true">
+          <div className={`lp-one ${v > 0 ? 'lp-shown' : ''}`}>
+            <svg className="lp-one-ring" viewBox="0 0 200 200" style={{ transform: `rotate(${v * 1080}deg)` }}>
               <circle cx="100" cy="100" r="86" fill="none" stroke="#D3E6DC" strokeWidth="10" />
               <path d="M100 14a86 86 0 0 1 86 86" fill="none" stroke="#1F8A5F" strokeWidth="10" strokeLinecap="round" />
               <path d="m180 88 6 14 8-13" fill="none" stroke="#1F8A5F" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
@@ -234,7 +260,8 @@ export function Landing() {
         </div>
       </section>
 
-      <Problem />
+      <Today />
+      <WithMealLoop />
 
       <Loop />
 
