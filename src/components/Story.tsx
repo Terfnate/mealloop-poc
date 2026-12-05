@@ -82,7 +82,6 @@ export function Story() {
         </nav>
         <div className="bar-right">
           <button className="chip-btn ghost" type="button" onClick={() => about.current?.showModal()}>{t.about}</button>
-          <span className="demo-tag">{t.demo}</span>
         </div>
       </header>
 

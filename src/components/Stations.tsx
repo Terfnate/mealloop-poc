@@ -231,7 +231,7 @@ function ReissueV() {
 /* ---------- the nine stations (from the technical description) ---------- */
 
 const STATIONS = [
-  { id: 'register', side: 'us', name: 'Register', who: 'ID and Stamper', title: 'A new box gets its ID.', line: 'A wash-proof QR code goes on the outside. It points to a record, never to a customer.', rec: ['ID ML-000482', 'Model and material', 'Date registered'], V: RegisterV },
+  { id: 'register', side: 'us', name: 'Register and stamp', who: 'ID and Stamper', title: 'A new box gets its ID.', line: 'A wash-proof QR code is stamped on the outside. It points to a record, never to a customer. This happens once, on first use.', rec: ['ID ML-000482', 'Model and material', 'Date registered'], V: RegisterV },
   { id: 'pack', side: 'co', name: 'Pack', who: 'Scanner, at the meal company', title: 'Scanned when the meal is packed.', line: 'Only clean, approved boxes pass. Each one is linked to its order.', rec: ['Order D-10391', 'Time issued'], V: PackV },
   { id: 'deliver', side: 'co', name: 'Deliver', who: 'The usual delivery route', title: 'The meal arrives as usual.', line: 'Same kitchen, same driver. The customer keeps the empty box.', rec: ['Delivered'], V: DeliverV },
   { id: 'return', side: 'co', name: 'Return', who: 'Customer and driver', title: 'Empties go back at the next delivery.', line: 'In a closed bag, kept apart from fresh meals. No new delivery network needed.', rec: ['Driver handover', 'Points after intake'], V: ReturnV },
@@ -239,7 +239,7 @@ const STATIONS = [
   { id: 'wash', side: 'us', name: 'Wash', who: 'Approved wash partner', title: 'Washed, sanitized and dried.', line: 'One-way flow: dirty in, clean out. Every box joins a recorded wash batch.', rec: ['Batch WB-0318', 'Equipment and operator', 'Time and settings'], V: WashV },
   { id: 'release', side: 'us', name: 'Release', who: 'Quality check', title: 'Nothing goes out without passing the gate.', line: 'Clean, dry, undamaged and fully recorded. Otherwise it stays.', rec: ['Approved by quality staff'], V: ReleaseV },
   { id: 'store', side: 'us', name: 'Store', who: 'MealLoop Connect', title: 'Enough clean boxes for tomorrow.', line: 'Connect counts boxes that are actually clean, and covers gaps from a reserve.', rec: ['Stock by status', 'Next-day forecast'], V: StoreV },
-  { id: 'reissue', side: 'us', name: 'Reissue', who: 'Ship, or retire for recycling', title: 'Back on the line. Anyone can check it.', line: 'Clean boxes ship back to the kitchen. Worn-out ones are retired for recycling. Scan any QR code to see its latest wash.', rec: ['Passport updated', 'Use 48 begins'], V: ReissueV },
+  { id: 'reissue', side: 'us', name: 'Reissue', who: 'Ship, or retire for recycling', title: 'Back on the line. Anyone can check it.', line: 'Clean boxes ship back to the kitchen and go straight to Pack. No new registration. Worn-out ones are retired for recycling.', rec: ['Passport updated', 'Use 48 begins'], V: ReissueV },
 ];
 
 const ROADMAP = [
@@ -310,7 +310,6 @@ export function Stations() {
         <div className="bar-right">
           <Link className="chip-btn ghost st-quick" href="/quick">Quick tour</Link>
           <button className="chip-btn ghost" type="button" onClick={() => about.current?.showModal()}>About</button>
-          <span className="demo-tag">Demo data</span>
         </div>
         <div className="st-topbar" />
       </header>

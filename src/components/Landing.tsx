@@ -9,7 +9,7 @@ import { useInView, useReducedMotion } from '@/lib/motion';
 
 /** The nine checkpoints and who runs each one (from the PDF's responsibility table). */
 const STAGES: { name: string; side: 'us' | 'co' }[] = [
-  { name: 'Register', side: 'us' },
+  { name: 'Register and stamp', side: 'us' },
   { name: 'Pack', side: 'co' },
   { name: 'Deliver', side: 'co' },
   { name: 'Return', side: 'co' },
@@ -185,6 +185,7 @@ function Loop() {
       <div className="lp-loop-copy">
         <h2>One loop. Nine checkpoints.</h2>
         <p>Each box is scanned at every step, so every box has a history.</p>
+        <p className="lp-skip-note">A box is registered and stamped once. After that, every trip starts again at Pack.</p>
         <ul className="lp-legend">
           <li className="us"><span />MealLoop does it</li>
           <li className="co"><span />The meal company does it, as it does today</li>
@@ -194,6 +195,15 @@ function Loop() {
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="140" fill="none" stroke="#DDE9E2" strokeWidth="12" />
           <circle className="lp-ring-arc" cx="200" cy="200" r="140" fill="none" stroke="#1F8A5F" strokeWidth="12" strokeLinecap="round" />
+          <defs>
+            <marker id="lp-skip-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="#1F8A5F" />
+            </marker>
+          </defs>
+          <g className="lp-skip">
+            <path d="M138 128 Q200 176 258 124" fill="none" stroke="#1F8A5F" strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" markerEnd="url(#lp-skip-head)" />
+            <text x="200" y="176" textAnchor="middle">Next use</text>
+          </g>
         </svg>
         <ol>
           {STAGES.map((s, i) => {
@@ -242,7 +252,6 @@ export function Landing() {
         </nav>
         <div className="bar-right">
           <button className="chip-btn ghost" type="button" onClick={() => about.current?.showModal()}>About</button>
-          <span className="demo-tag">Demo data</span>
         </div>
       </header>
 
@@ -323,7 +332,6 @@ export function Landing() {
 
       <footer className="lp-foot">
         <HomeLogo />
-        <p>Round 1 proof of concept. NextGen Founders, QSTP, Track 02. Demo data only. Not a food-safety certification.</p>
         <button className="chip-btn ghost" type="button" onClick={() => about.current?.showModal()}>About this prototype</button>
       </footer>
 

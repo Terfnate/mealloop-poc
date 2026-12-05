@@ -9,7 +9,7 @@ A simple, clickable mockup of **MealLoop**, our NextGen Founders entry (QSTP, Tr
 ## Pages
 - **/** Landing page: the problem, the nine checkpoints (coloured by who does each one: MealLoop or the meal company), the four parts (ID and Stamper, Scanner, Dock, Wash then ship or recycle), the safety rules. It ends with a choice of two tours.
 - **/quick** Quick tour: seven pictures, about one minute. Press Play, or open `/quick?demo=1` to start it automatically.
-- **/stations** Full story: follow box ML-000482 through nine stations (Register, Pack, Deliver, Return, Inspect, Wash, Release, Store, Reissue). Five stations have a "Try it" control. Ends with the roadmap.
+- **/stations** Full story: follow box ML-000482 through nine stations (Register and stamp, Pack, Deliver, Return, Inspect, Wash, Release, Store, Reissue). Five stations have a "Try it" control. Ends with the roadmap.
 
 ## Try it in 30 seconds
 1. Open https://mealloop-poc.vercel.app and scroll.
