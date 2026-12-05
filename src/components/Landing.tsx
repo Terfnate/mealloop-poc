@@ -92,26 +92,24 @@ function usePlay(ms: number) {
   useEffect(() => {
     if (!seen) return;
     let raf = 0;
+    let again = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
       const p = reduce ? 1 : Math.min(1, (t - t0) / ms);
       setV(p);
       if (p < 1) raf = requestAnimationFrame(tick);
+      // Plays again 5 seconds after it finishes.
+      else if (!reduce) again = window.setTimeout(() => { setV(0); setRun((n) => n + 1); }, 5000);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); clearTimeout(again); };
   }, [seen, reduce, run, ms]);
-  const replay = () => { setV(0); setRun((n) => n + 1); };
-  return { ref, v, replay };
-}
-
-function Replay({ v, onClick }: { v: number; onClick: () => void }) {
-  return <button type="button" className="lp-replay" onClick={onClick} disabled={v < 1}>Play again</button>;
+  return { ref, v };
 }
 
 /** Today: every meal adds one more single-use box to the bin. */
 function Today() {
-  const { ref, v, replay } = usePlay(1800);
+  const { ref, v } = usePlay(1800);
   const thrown = Math.min(12, Math.ceil(v * 12));
   return (
     <section className="lp-problem" ref={ref} id="problem">
@@ -126,7 +124,6 @@ function Today() {
             <div><dt>Meals delivered</dt><dd>{thrown}</dd></div>
             <div><dt>Boxes used</dt><dd className="bad">{thrown}</dd></div>
           </dl>
-          <Replay v={v} onClick={replay} />
         </div>
         <div className="lp-prob-art" aria-hidden="true">
           <div className="lp-bin">
@@ -145,7 +142,7 @@ function Today() {
 
 /** With MealLoop: one box goes round and round while the meals add up. */
 function WithMealLoop() {
-  const { ref, v, replay } = usePlay(2200);
+  const { ref, v } = usePlay(2200);
   const meals = Math.max(1, Math.round(v * 47));
   return (
     <section className="lp-problem lp-after" ref={ref}>
@@ -160,7 +157,6 @@ function WithMealLoop() {
             <div><dt>Meals delivered</dt><dd>{meals}</dd></div>
             <div><dt>Boxes used</dt><dd className="good">1</dd></div>
           </dl>
-          <Replay v={v} onClick={replay} />
         </div>
         <div className="lp-prob-art" aria-hidden="true">
           <div className={`lp-one ${v > 0 ? 'lp-shown' : ''}`}>
