@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ReactLenis } from 'lenis/react';
 import { AboutDialog, HomeLogo } from './Chrome';
 import { Box, Check } from './Scenes';
-import { useInView, useReducedMotion, useScrollProgress } from '@/lib/motion';
+import { useInView, useReducedMotion } from '@/lib/motion';
 
 /** The nine checkpoints and who runs each one (from the PDF's responsibility table). */
 const STAGES: { name: string; side: 'us' | 'co' }[] = [
@@ -84,9 +84,23 @@ function Reveal({ children, i = 0, className = '' }: { children: React.ReactNode
 }
 
 function Problem() {
-  const ref = useRef<HTMLElement>(null);
+  // Plays on its own once the section is reached; the page keeps scrolling normally.
+  const [ref, seen] = useInView<HTMLElement>(0.4);
+  const reduce = useReducedMotion();
   const [v, setV] = useState(0);
-  useScrollProgress((p) => setV(Math.round(p * 400) / 400), ref);
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = reduce ? 1 : Math.min(1, (t - t0) / 7000);
+      setV(p);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [seen, reduce, run]);
 
   const after = v > 0.52;
   const thrown = Math.min(12, Math.floor((v / 0.45) * 12));
@@ -112,6 +126,7 @@ function Problem() {
             <div><dt>Meals delivered</dt><dd>{Math.max(meals, 0)}</dd></div>
             <div><dt>Boxes used</dt><dd className={after ? 'good' : ''}>{after ? 1 : Math.max(thrown, 0)}</dd></div>
           </dl>
+          <button type="button" className="lp-replay" onClick={() => { setV(0); setRun((n) => n + 1); }} disabled={v < 1}>Play again</button>
         </div>
         <div className="lp-prob-art" aria-hidden="true">
           <div className={`lp-bin ${after ? 'lp-gone' : ''}`}>

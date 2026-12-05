@@ -33,10 +33,10 @@
 .lp-hero-center b { font-size: clamp(76px, 9vw, 140px); line-height: .9; font-weight: 820; font-stretch: 125%; color: var(--green); letter-spacing: -.04em; }
 .lp-hero-center span { margin-top: 6px; color: var(--ink-2); font-weight: 600; font-size: clamp(14px, 1.2vw, 17px); }
 
-/* problem: sticky before/after */
-.lp-problem { height: 320vh; position: relative; }
+/* problem: before/after, plays once when reached */
+.lp-problem { position: relative; }
 .lp-sticky {
-  position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
   gap: clamp(24px, 5vw, 80px); padding: 70px clamp(16px, 5vw, 72px) 24px; max-width: 1440px; margin: 0 auto; box-sizing: border-box;
 }
 .lp-swap { display: grid; }
@@ -50,6 +50,9 @@
 .lp-count dt { font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .lp-count dd { margin: 4px 0 0; font-size: clamp(48px, 6vw, 88px); line-height: 1; font-weight: 820; font-stretch: 120%; color: var(--ink); font-variant-numeric: tabular-nums; transition: color .3s; }
 .lp-count dd.good { color: var(--signal); }
+.lp-replay { margin-top: 28px; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--green); background: #fff; color: var(--green); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; transition: opacity .3s; }
+.lp-replay:disabled { opacity: 0; pointer-events: none; }
+.lp-replay:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .lp-prob-art { position: relative; height: min(64svh, 540px); }
 .lp-bin, .lp-one { position: absolute; inset: 0; transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .lp-gone { opacity: 0; transform: translateY(40px) scale(.92); }
