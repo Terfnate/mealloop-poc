@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MealLoop — Round 1 proof of concept</title>
+<meta name="description" content="Clickable proof of concept for MealLoop: reusable meal containers tracked through one full loop. Demo data only.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123A31">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="58 11.1" transform="rotate(-60 16 16)"/><rect x="21.5" y="4" width="8" height="6" rx="1.6" fill="#A9D6C3"/></svg>
+    <span class="brand-name">MealLoop</span>
+    <span class="brand-sub">Connect prototype</span>
+  </div>
+  <div class="controls">
+    <button class="btn btn-play" id="playBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Play demo</span></button>
+    <div class="stepper" role="group" aria-label="Step through the loop">
+      <button class="btn btn-icon" id="prevBtn" type="button" aria-label="Previous step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="btn btn-icon" id="nextBtn" type="button" aria-label="Next step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+    <button class="btn btn-ghost" id="aboutBtn" type="button">About</button>
+    <span class="demo-badge" title="All numbers, IDs and records on this page are simulated">Demo data</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Container lifecycle">
+    <div class="ring-wrap" id="ringWrap"></div>
+    <ol class="steps" id="steps"></ol>
+  </nav>
+
+  <main id="main" class="main" tabindex="-1"></main>
+
+  <aside class="side" aria-label="ML-000482 passport timeline">
+    <div class="side-head">
+      <p class="side-kicker">Follow one container</p>
+      <h2 class="side-title">ML-000482</h2>
+      <div id="sideStatus"></div>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+    <button class="btn btn-line side-open" id="openPassport" type="button">Open public passport</button>
+  </aside>
+</div>
+
+<div class="caption" id="caption" hidden>
+  <div class="caption-bar"><span id="captionProgress"></span></div>
+  <p class="caption-text" id="captionText"></p>
+  <div class="caption-actions">
+    <button class="btn btn-small" id="pauseBtn" type="button">Pause</button>
+    <button class="btn btn-small btn-ghost-light" id="stopBtn" type="button">Exit demo</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="about" id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About this prototype</h2>
+  <p>This is the <strong>Round 1 proof of concept</strong> for MealLoop, our NextGen Founders entry (QSTP, Track 02: Circular Materials).</p>
+  <ul>
+    <li>It walks one reusable container, ML-000482, through a full loop: register, issue, deliver, return, inspect, wash, release, store and reissue.</li>
+    <li><strong>Demo data only.</strong> Every ID, order, count and wash parameter is simulated. No real customer data is shown.</li>
+    <li>Dieture is used as an example meal-subscription company. No partnership is implied.</li>
+    <li>Nothing here is a food-safety certification or a validated sanitation process. Before commercial use, qualified professionals must confirm licensing, sanitation controls and sampling plans.</li>
+    <li>Built with the help of AI tools (Claude, by Anthropic), as the hackathon rules require us to credit.</li>
+  </ul>
+  <form method="dialog"><button class="btn btn-play" type="submit">Close</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
